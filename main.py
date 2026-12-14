@@ -27,11 +27,14 @@ def main() -> None:
     for slot in ("[PRODUCT", "[BACKGROUND", "[LIGHT", "[ANGLE", "[LENS", "[STYLE"):
         assert slot in ENTRY, f"missing slot {slot}"
     assert "EXAMPLE:" in ENTRY
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert ENTRY.count("\n") == 2, "entry must be formula, example, rule"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"wrote /output/entry.txt ({len(ENTRY)} chars, {len(ENTRY.split())} words)")
-    with open("/output/entry.txt", encoding="utf-8") as f:
+    print(f"wrote {out_path} ({len(ENTRY)} chars, {len(ENTRY.split())} words)")
+    with open(out_path, encoding="utf-8") as f:
         read_back = f.read()
     assert read_back == ENTRY, "read-back mismatch"
     print("read-back verified: entry matches exactly")
